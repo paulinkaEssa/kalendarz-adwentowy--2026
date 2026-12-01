@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalendarz Adwentowy 2026 — Czas oczekiwania na Zbawiciela</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #BFA58A;
+      --bg-card: rgba(72, 5, 5, 0.72);
+      --bg-cell: rgba(105, 13, 13, 0.85);
+      --bg-cell-hover: rgba(138, 22, 22, 0.96);
+      --border-accent: rgba(245, 208, 156, 0.42);
+      --text-main: #fff8f3;
+      --text-muted: #e8c7be;
+      --accent-gold: #f5d09c;
+      --modal-bg: #3b0404;
+    }
+
+    /* Motyw dla Kobiety: Burgund #480505 z ozdobnymi kokardkami w jaśniejszym odcieniu */
+    body.theme-woman {
+      --bg-primary: #480505;
+      --bg-card: rgba(72, 5, 5, 0.68);
+      --bg-cell: rgba(105, 13, 13, 0.85);
+      --bg-cell-hover: rgba(138, 22, 22, 0.96);
+      --border-accent: rgba(245, 208, 156, 0.42);
+      --text-main: #fff8f3;
+      --text-muted: #e8c7be;
+      --accent-gold: #f5d09c;
+      --modal-bg: #3b0404;
+      background-color: #480505;
+    }
+
+    /* Motyw dla Mężczyzny: Granat #00004C z ozdobnymi śnieżynkami w jaśniejszym odcieniu */
+    body.theme-man {
+      --bg-primary: #00004C;
+      --bg-card: rgba(0, 0, 76, 0.68);
+      --bg-cell: rgba(14, 14, 108, 0.85);
+      --bg-cell-hover: rgba(30, 30, 148, 0.96);
+      --border-accent: rgba(199, 218, 255, 0.42);
+      --text-main: #f4f7ff;
+      --text-muted: #b8c7eb;
+      --accent-gold: #dbe7ff;
+      --modal-bg: #00003b;
+      background-color: #00004C;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .calendar-sheet {
+      background: var(--bg-card);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    .day-tile {
+      background: var(--bg-cell);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .day-tile-interactive:hover {
+      background: var(--bg-cell-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent-gold);
+    }
+
+    .day-tile-interactive:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen" style="background-color: #BFA58A; color: #1C120C;">
+
+  <!-- ========================================================= -->
+  <!-- EKRAN 1: WYBÓR PŁCI (TŁO #BFA58A, WYŚRODKOWANE NAPISY)    -->
+  <!-- ========================================================= -->
+  <main id="gender-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 text-center"
+        style="background-color: #BFA58A; color: #1C120C;">
+    <div class="max-w-xl w-full rounded-3xl p-8 sm:p-12 flex flex-col items-center justify-center text-center border transition-all"
+         style="background-color: #BFA58A; border-color: rgba(28, 18, 12, 0.22); box-shadow: 0 22px 48px -15px rgba(28, 18, 12, 0.25);">
+
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4 border mx-auto"
+           style="background-color: #BFA58A; border-color: rgba(28, 18, 12, 0.24); box-shadow: 0 6px 16px rgba(28, 18, 12, 0.12);">
+        <span class="text-2xl">🕯️</span>
+      </div>
+
+      <p class="uppercase tracking-[0.26em] text-xs sm:text-sm font-bold mb-2 text-center w-full" style="color: #2A1810;">
+        GRUDZIEŃ 2026
+      </p>
+
+      <h1 class="font-serif-title text-3xl sm:text-5xl font-bold mb-4 leading-tight text-center w-full" style="color: #1C120C;">
+        Kalendarz Adwentowy
+      </h1>
+
+      <p class="text-sm sm:text-base mb-8 max-w-md mx-auto leading-relaxed font-medium text-center" style="color: #2A1810;">
+        zatrzymaj się na chwilę<br>
+        w codziennym biegu
+      </p>
+
+      <h2 class="font-serif-title text-xl sm:text-2xl font-bold mb-6 text-center w-full" style="color: #1C120C;">
+        Wybierz płeć
+      </h2>
+
+      <!-- Dwa prostokątne kafelki wyboru o lekko zaokrąglonych rogach -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
+        <button type="button" onclick="selectGender('woman')"
+                class="group flex flex-col items-center justify-center text-center p-6 sm:p-7 rounded-lg border transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                style="background-color: #BFA58A; border-color: rgba(28, 18, 12, 0.28); box-shadow: 0 12px 26px -8px rgba(28, 18, 12, 0.24);">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center mb-3 mx-auto transition-transform duration-300 group-hover:scale-110"
+               style="background-color: rgba(72, 5, 5, 0.11);">
+            <svg class="w-10 h-10" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 40C29 24 12 19 9 32C6 45 27 45 40 40Z" fill="#480505" stroke="#6e1111" stroke-width="2.4"/>
+              <path d="M40 40C51 24 68 19 71 32C74 45 53 45 40 40Z" fill="#480505" stroke="#6e1111" stroke-width="2.4"/>
+              <path d="M37 41L21 66L30 62L34 70L40 44" fill="#480505" stroke="#6e1111" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M43 41L59 66L50 62L46 70L40 44" fill="#480505" stroke="#6e1111" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="40" cy="40" r="6" fill="#6e1111" stroke="#480505" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="font-serif-title text-xl font-bold text-center w-full" style="color: #1C120C;">Kobieta</span>
+        </button>
+
+        <button type="button" onclick="selectGender('man')"
+                class="group flex flex-col items-center justify-center text-center p-6 sm:p-7 rounded-lg border transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                style="background-color: #BFA58A; border-color: rgba(28, 18, 12, 0.28); box-shadow: 0 12px 26px -8px rgba(28, 18, 12, 0.24);">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center mb-3 mx-auto transition-transform duration-300 group-hover:scale-110"
+               style="background-color: rgba(0, 0, 76, 0.11);">
+            <svg class="w-10 h-10" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#00004C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="40" y1="8" x2="40" y2="72"/>
+                <line x1="12.3" y1="24" x2="67.7" y2="56"/>
+                <line x1="67.7" y1="24" x2="12.3" y2="56"/>
+                <polyline points="31,17 40,25 49,17"/>
+                <polyline points="31,63 40,55 49,63"/>
+                <polyline points="16,34 27,32 23,21"/>
+                <polyline points="64,46 53,48 57,59"/>
+                <polyline points="57,21 53,32 64,34"/>
+                <polyline points="23,59 27,48 16,46"/>
+                <circle cx="40" cy="40" r="5.5" fill="#BFA58A" stroke="#00004C" stroke-width="2.6"/>
+              </g>
+            </svg>
+          </div>
+          <span class="font-serif-title text-xl font-bold text-center w-full" style="color: #1C120C;">Mężczyzna</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- EKRAN 2: KARTKA Z KALENDARZA (GRUDZIEŃ 2026)                -->
+  <!-- ========================================================= -->
+  <section id="calendar-screen" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-2 sm:px-6 py-6 sm:py-10">
+
+    <!-- Warstwa ozdobnych kokardek lub śnieżynek w tle (statyczna, bez animacji) -->
+    <div id="decorations-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
+
+    <div class="w-full max-w-5xl rounded-3xl p-4 sm:p-8 md:p-10 calendar-sheet relative z-10">
+
+      <!-- Nagłówek kalendarza -->
+      <header class="text-center border-b pb-5 mb-6" style="border-color: var(--border-accent);">
+        <p class="uppercase tracking-[0.26em] text-xs sm:text-sm font-semibold mb-1.5" style="color: var(--accent-gold);">
+          Grudzień 2026
+        </p>
+        <h1 class="font-serif-title font-bold tracking-tight whitespace-nowrap mx-auto text-center"
+            style="font-size: clamp(1.05rem, 4.4vw, 2.75rem); color: var(--text-main);">
+          Czas oczekiwania na Zbawiciela
+        </h1>
+        <p class="text-xs sm:text-sm mt-3.5 max-w-lg mx-auto font-medium" style="color: var(--text-muted);">
+          Kliknij dzisiejszą datę, aby odkryć zadanie 🫶🏼
+        </p>
+      </header>
+
+      <!-- Dni tygodnia (1 grudnia 2026 to wtorek) -->
+      <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5 mb-2.5 text-center">
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">Pon</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">Wt</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">Śr</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">Czw</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--text-muted);">Pt</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--accent-gold);">Sob</div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider py-1" style="color: var(--accent-gold);">Nd</div>
+      </div>
+
+      <!-- Siatka dni 1-31 -->
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+
+      <!-- Stopka: wyłącznie zawołanie Marana Tha -->
+      <footer class="mt-8 pt-6 border-t text-center" style="border-color: var(--border-accent);">
+        <p class="italic font-serif-title text-sm sm:text-base tracking-wide text-center" style="color: var(--accent-gold);">
+          Marana Tha! Przyjdź, Panie Jezu!
+        </p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODAL Z ZADANIEM LUB SŁOWEM BOŻYM                          -->
+  <!-- ========================================================= -->
+  <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+       onclick="closeModalOnBackdrop(event)">
+    <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 border shadow-2xl relative modal-animate text-center"
+         style="background-color: var(--modal-bg); border-color: var(--accent-gold); color: var(--text-main);">
+
+      <button type="button" onclick="closeModal()" aria-label="Zamknij okno"
+              class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border transition-colors hover:bg-white/10 cursor-pointer"
+              style="border-color: var(--border-accent); color: var(--text-muted);">
+        ✕
+      </button>
+
+      <p id="modal-subtitle" class="uppercase tracking-[0.22em] text-xs font-semibold mb-2" style="color: var(--accent-gold);">
+        Zadanie Adwentowe
+      </p>
+
+      <h3 id="modal-day-title" class="font-serif-title text-2xl sm:text-3xl font-bold mb-4">
+        1 Grudnia
+      </h3>
+
+      <div id="modal-icon" class="text-5xl sm:text-6xl my-4 select-none drop-shadow-lg">
+        🎁
+      </div>
+
+      <div class="rounded-2xl p-5 my-5 border"
+           style="background: rgba(255, 255, 255, 0.06); border-color: var(--border-accent);">
+        <p id="modal-content-text" class="text-base sm:text-lg font-medium leading-relaxed"></p>
+      </div>
+
+      <button type="button" id="modal-complete-btn" onclick="markDayCompleted()"
+              class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm sm:text-base transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer shadow-lg"
+              style="background-color: var(--accent-gold); color: #1a0505;">
+        Zrobione! / Zamknij ✓
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Dzień 1: ustawiony na stałe zgodnie z życzeniem ("pomódl się dziś za swoją wspólnotę ✝️")
+     * Dni 2-23: przetasowana, świeża kolejność pozostałych 22 zadań adwentowych.
+     */
+    const TASKS_1_TO_23 = {
+      1:  "pomódl się dziś za swoją wspólnotę ✝️",
+      2:  "podziel się z innymi dobrą informacją",
+      3:  "odmów 1 dziesiątkę różańca w wybranej intencji",
+      4:  "powstrzymaj się dziś od narzekania",
+      5:  "zrób komuś bliskiemu drobny prezent (nie musi być materialny ;))",
+      6:  "pomódl się za pokój na świecie",
+      7:  "nie korzystaj dziś z żadnych socjal mediów (ig, tik tok, fb, X, snap, you tube, itp.) przez cały dzień",
+      8:  "powiedz komuś SZCZERZE coś miłego",
+      9:  "przeczytaj Psalm 31",
+      10: "zrób coś dobrego/ rozwojowego, o czym nikomu nie powiesz",
+      11: "porozmawiaj z kimś, dla kogo uważasz, że w ostatnim czasie miałeś za mało czasu, lub dawno nie rozmawialiście (przez telefon, lub na żywo)",
+      12: "pójdź dziś na roraty",
+      13: "zapisz na kartce 5 dobrych rzeczy, które Cię spotkały od początku tygodnia",
+      14: "posprzątaj dziś w swoim pokoju",
+      15: "oglądnij odcinek serialu The Chosen (na netflixie lub bezpłatnej aplikacji The Chosen)",
+      16: "pomódl się za swojego spowiednika",
+      17: "przeproś kogoś, kogo w ostatnim czasie zraniłeś lub zachowałeś się nieodpowiednio",
+      18: "odpocznij- zrób sobie 30min odpoczynku od wszystkiego- idź na spacer bez telefonu; zrób swoje ulubione jedzenie lub po prostu odłóż na ten czas telefon",
+      19: "przeczytaj swój ulubiony fragment z Pisma Świętego- jeśli nie masz, to przeczytaj wybrany Psalm",
+      20: "pomódl się za osobę, z którą dawno się nie widziałeś",
+      21: "wybierz się w tym tygodniu min. 2 razy na roraty",
+      22: "wypisz swoje mocne i słabe strony na kartce, oraz 1 rzecz, którą możesz zmienić w swoim życiu na lepsze",
+      23: "pomódl się dziś bez pośpiechu, przeczytaj fragment z Biblii i trwaj w ciszy"
+    };
+
+    const CHRISTMAS_WORDS = {
+      24: "sięgnij po Słowo: Łk 2, 1-14 ❤️‍🩹",
+      25: "sięgnij po Słowo: J 1, 1-14 ❤️‍🩹",
+      26: "sięgnij po Słowo: Mt 1, 18-25 ❤️‍🩹"
+    };
+
+    const STORAGE_KEY = 'advent_2026_final_v1';
+    let completedDays = [];
+    let activeModalDay = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          completedDays = JSON.parse(saved);
+        }
+      } catch (e) {
+        completedDays = [];
+      }
+      renderCalendarGrid();
+    });
+
+    function selectGender(gender) {
+      document.body.classList.remove('theme-woman', 'theme-man');
+      document.body.classList.add(gender === 'man' ? 'theme-man' : 'theme-woman');
+      document.body.style.backgroundColor = '';
+      document.body.style.color = '';
+
+      renderDecorations(gender);
+
+      document.getElementById('gender-screen').classList.add('hidden');
+      const calScreen = document.getElementById('calendar-screen');
+      calScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDecorations(gender) {
+      const layer = document.getElementById('decorations-layer');
+      layer.innerHTML = '';
+
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('div');
+        const size = Math.floor(Math.random() * 28) + 28;
+        const left = (i * (100 / count)) + (Math.random() * 4 - 2);
+        const top = Math.random() * 94;
+        const opacity = (Math.random() * 0.25 + 0.35).toFixed(2);
+        const rotate = Math.floor(Math.random() * 50) - 25;
+
+        item.style.position = 'absolute';
+        item.style.left = `${Math.max(1, Math.min(95, left))}%`;
+        item.style.top = `${top}%`;
+        item.style.width = `${size}px`;
+        item.style.height = `${size}px`;
+        item.style.opacity = opacity;
+        item.style.transform = `rotate(${rotate}deg)`;
+
+        if (gender === 'woman') {
+          item.innerHTML = `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <path d="M40 40C28 22 10 18 8 31C6 44 26 44 40 40Z" fill="#7a1515" stroke="#992222" stroke-width="2"/>
+              <path d="M40 40C52 22 70 18 72 31C74 44 54 44 40 40Z" fill="#7a1515" stroke="#992222" stroke-width="2"/>
+              <path d="M37 41L20 67L29 63L33 71L40 44" fill="#7a1515" stroke="#992222" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M43 41L60 67L51 63L47 71L40 44" fill="#7a1515" stroke="#992222" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="40" cy="40" r="5.5" fill="#992222"/>
+            </svg>
+          `;
+        } else {
+          item.innerHTML = `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <g stroke="#1c1c9c" stroke-width="3" stroke-linecap="round">
+                <line x1="40" y1="6" x2="40" y2="74"/>
+                <line x1="10.5" y1="23" x2="69.5" y2="57"/>
+                <line x1="69.5" y1="23" x2="10.5" y2="57"/>
+                <polyline points="31,15 40,24 49,15"/>
+                <polyline points="31,65 40,56 49,65"/>
+                <polyline points="15,33 26,32 22,21"/>
+                <polyline points="65,47 54,48 58,59"/>
+                <polyline points="58,21 54,32 65,33"/>
+                <polyline points="22,59 26,48 15,47"/>
+                <circle cx="40" cy="40" r="5" fill="#00004C" stroke="#2d2dc4" stroke-width="2.5"/>
+              </g>
+            </svg>
+          `;
+        }
+
+        layer.appendChild(item);
+      }
+    }
+
+    /**
+     * Buduje siatkę 31 dni Grudnia 2026 (1 grudnia = wtorek, więc 1 puste pole na poniedziałek)
+     */
+    function renderCalendarGrid() {
+      const grid = document.getElementById('calendar-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      // 1 grudnia 2026 wypada we wtorek -> 1 pusta kratka na poniedziałek
+      const emptyStart = document.createElement('div');
+      emptyStart.className = 'min-h-[54px] sm:min-h-[68px]';
+      grid.appendChild(emptyStart);
+
+      for (let day = 1; day <= 31; day++) {
+        const isInteractive = day <= 26;
+        const isDone = completedDays.includes(day);
+
+        const cell = document.createElement(isInteractive ? 'button' : 'div');
+        if (isInteractive) {
+          cell.type = 'button';
+          cell.onclick = () => openDayModal(day);
+          cell.setAttribute('aria-label', `Dzień ${day} grudnia`);
+        }
+
+        cell.className = [
+          'day-tile',
+          isInteractive ? 'day-tile-interactive cursor-pointer' : 'cursor-default',
+          'relative rounded-lg p-1.5 sm:p-2.5 min-h-[54px] sm:min-h-[68px] flex flex-col justify-between items-center select-none'
+        ].join(' ');
+
+        // Górny pasek z numerem dnia (bez kropek) i ewentualnym ptaszkiem ukończenia
+        const topRow = document.createElement('div');
+        topRow.className = 'w-full flex items-center justify-between px-0.5';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'text-xs sm:text-sm font-bold leading-none';
+        numSpan.style.color = 'var(--text-main)';
+        numSpan.textContent = day;
+        topRow.appendChild(numSpan);
+
+        if (isDone) {
+          const checkBadge = document.createElement('span');
+          checkBadge.className = 'text-[10px] sm:text-xs font-bold leading-none';
+          checkBadge.style.color = 'var(--accent-gold)';
+          checkBadge.textContent = '✓';
+          topRow.appendChild(checkBadge);
+        }
+
+        cell.appendChild(topRow);
+
+        // Centralna ikona dla każdego dnia
+        const iconWrapper = document.createElement('div');
+        iconWrapper.className = 'my-auto flex items-center justify-center';
+
+        if (day >= 1 && day <= 23) {
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'text-xl sm:text-2xl leading-none drop-shadow';
+          iconSpan.textContent = day === 6 ? '🎅🏼' : '🎁';
+          iconWrapper.appendChild(iconSpan);
+        } else if (day >= 24 && day <= 26) {
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'text-xl sm:text-2xl leading-none drop-shadow';
+          iconSpan.textContent = '🎄';
+          iconWrapper.appendChild(iconSpan);
+        } else {
+          // Dni 27-31: gwiazdka/światło pośrodku (identyczne jasne podświetlenie kafelka)
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'text-base sm:text-lg leading-none opacity-85';
+          iconSpan.textContent = '✨';
+          iconWrapper.appendChild(iconSpan);
+        }
+
+        cell.appendChild(iconWrapper);
+        grid.appendChild(cell);
+      }
+
+      // Dopełnienie ostatniego tygodnia (czwartek 31 grudnia -> 3 puste pola: pt, sob, nd)
+      for (let i = 0; i < 3; i++) {
+        const emptyEnd = document.createElement('div');
+        emptyEnd.className = 'min-h-[54px] sm:min-h-[68px]';
+        grid.appendChild(emptyEnd);
+      }
+    }
+
+    function openDayModal(day) {
+      activeModalDay = day;
+      const modal = document.getElementById('day-modal');
+      const subtitleEl = document.getElementById('modal-subtitle');
+      const titleEl = document.getElementById('modal-day-title');
+      const iconEl = document.getElementById('modal-icon');
+      const textEl = document.getElementById('modal-content-text');
+      const btnEl = document.getElementById('modal-complete-btn');
+
+      titleEl.textContent = `${day} Grudnia`;
+
+      if (day >= 24 && day <= 26) {
+        subtitleEl.textContent = 'Boże Narodzenie';
+        iconEl.textContent = '🎄';
+        textEl.textContent = CHRISTMAS_WORDS[day];
+      } else if (day === 6) {
+        subtitleEl.textContent = 'Mikołajki';
+        iconEl.textContent = '🎅🏼';
+        textEl.textContent = TASKS_1_TO_23[day];
+      } else {
+        subtitleEl.textContent = 'Zadanie Adwentowe';
+        iconEl.textContent = '🎁';
+        textEl.textContent = TASKS_1_TO_23[day];
+      }
+
+      btnEl.textContent = completedDays.includes(day)
+        ? 'Odkryto ✓ (Zamknij)'
+        : 'Zrobione! / Zamknij ✓';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function markDayCompleted() {
+      if (activeModalDay !== null && !completedDays.includes(activeModalDay)) {
+        completedDays.push(activeModalDay);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completedDays));
+        } catch (e) {}
+        renderCalendarGrid();
+      }
+      closeModal();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalDay = null;
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'day-modal') {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
